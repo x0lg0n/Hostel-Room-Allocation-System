@@ -40,10 +40,32 @@ export const removeRoom = (id: string): Room[] => {
 
 export const clearAllRooms = (): void => {
   if (typeof window === 'undefined') return;
-  
+
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (error) {
     console.error('Error clearing localStorage:', error);
   }
+};
+
+export const allocateRoom = (roomId: string, allocatedTo: string, students: number): Room[] => {
+  const rooms = getRooms();
+  const updated = rooms.map(room =>
+    room.id === roomId
+      ? { ...room, isAllocated: true, allocatedTo, allocatedStudents: students }
+      : room
+  );
+  saveRooms(updated);
+  return updated;
+};
+
+export const deallocateRoom = (roomId: string): Room[] => {
+  const rooms = getRooms();
+  const updated = rooms.map(room =>
+    room.id === roomId
+      ? { ...room, isAllocated: false, allocatedTo: undefined, allocatedStudents: undefined }
+      : room
+  );
+  saveRooms(updated);
+  return updated;
 };

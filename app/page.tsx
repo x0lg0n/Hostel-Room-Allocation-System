@@ -7,6 +7,7 @@ import AddRoom from '@/components/AddRoom';
 import RoomInventory from '@/components/RoomInventory';
 import SearchFilter, { FilterState } from '@/components/SearchFilter';
 import RoomAllocator from '@/components/RoomAllocator';
+import RoomStatus from '@/components/RoomStatus';
 import Toast from '@/components/Toast';
 
 export default function Home() {
@@ -73,6 +74,10 @@ export default function Home() {
     setFilters(prev => ({ ...prev, ...newFilters }));
   }, []);
 
+  // Separate allocated and available rooms
+  const allocatedRooms = rooms.filter(room => room.isAllocated);
+  const availableRooms = rooms.filter(room => !room.isAllocated);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-950 dark:to-zinc-900">
       {/* Header */}
@@ -94,8 +99,13 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="text-sm text-zinc-500 dark:text-zinc-400">
-              {rooms.length} room{rooms.length !== 1 ? 's' : ''} available
+            <div className="flex gap-4 text-sm">
+              <span className="text-green-600 dark:text-green-400 font-medium">
+                {availableRooms.length} available
+              </span>
+              <span className="text-red-600 dark:text-red-400 font-medium">
+                {allocatedRooms.length} allocated
+              </span>
             </div>
           </div>
         </div>
@@ -107,7 +117,12 @@ export default function Home() {
           {/* Left Column */}
           <div className="space-y-6">
             <AddRoom onRoomAdded={handleRoomAdded} showToast={showToast} />
-            <RoomAllocator showToast={showToast} />
+            <RoomAllocator showToast={showToast} onRoomAllocated={handleRoomAdded} />
+            <RoomStatus
+              allocatedRooms={allocatedRooms}
+              availableRooms={availableRooms}
+              onRoomUpdated={handleRoomAdded}
+            />
           </div>
 
           {/* Right Column */}

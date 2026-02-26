@@ -31,13 +31,24 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
     );
   }
 
+  const allocatedCount = rooms.filter(r => r.isAllocated).length;
+  const availableCount = rooms.length - allocatedCount;
+
   return (
     <section className="bg-white dark:bg-zinc-900 rounded-xl shadow-lg p-6">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Room Inventory</h2>
-        <span className="text-sm text-zinc-500 dark:text-zinc-400">
-          {rooms.length} room{rooms.length !== 1 ? 's' : ''} total
-        </span>
+        <div className="flex gap-4 text-sm">
+          <span className="text-green-600 dark:text-green-400 font-medium">
+            {availableCount} available
+          </span>
+          <span className="text-red-600 dark:text-red-400 font-medium">
+            {allocatedCount} allocated
+          </span>
+          <span className="text-zinc-500 dark:text-zinc-400">
+            {rooms.length} total
+          </span>
+        </div>
       </div>
 
       <div className="overflow-x-auto">
@@ -48,6 +59,7 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
               <th className="text-left py-3 px-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Capacity</th>
               <th className="text-left py-3 px-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">AC</th>
               <th className="text-left py-3 px-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Washroom</th>
+              <th className="text-left py-3 px-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Status</th>
               <th className="text-right py-3 px-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actions</th>
             </tr>
           </thead>
@@ -55,7 +67,11 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
             {rooms.map((room) => (
               <tr
                 key={room.id}
-                className="border-b border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                className={`border-b border-zinc-100 dark:border-zinc-800 transition-colors ${
+                  room.isAllocated
+                    ? 'bg-red-50 dark:bg-red-900/10'
+                    : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
+                }`}
               >
                 <td className="py-3 px-4 text-zinc-900 dark:text-white font-medium">{room.roomNo}</td>
                 <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">{room.capacity}</td>
@@ -83,13 +99,36 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
                     <span className="text-zinc-400">No</span>
                   )}
                 </td>
+                <td className="py-3 px-4">
+                  {room.isAllocated ? (
+                    <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 text-sm font-medium">
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clipRule="evenodd" />
+                      </svg>
+                      Allocated
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-green-600 dark:text-green-400 text-sm font-medium">
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                      Available
+                    </span>
+                  )}
+                </td>
                 <td className="py-3 px-4 text-right">
-                  <button
-                    onClick={() => handleDelete(room.id)}
-                    className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 text-sm font-medium transition-colors"
-                  >
-                    Delete
-                  </button>
+                  {room.isAllocated ? (
+                    <span className="text-zinc-400 text-sm" title="Deallocate from Room Status section">
+                      Allocated
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => handleDelete(room.id)}
+                      className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 text-sm font-medium transition-colors"
+                    >
+                      Delete
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

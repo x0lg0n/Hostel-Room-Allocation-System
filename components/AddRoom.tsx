@@ -46,6 +46,7 @@ export default function AddRoom({ onRoomAdded, showToast }: AddRoomProps) {
       capacity: capacityNum,
       hasAC: formData.hasAC,
       hasWashroom: formData.hasWashroom,
+      isAllocated: false,
     };
 
     saveRooms([...rooms, newRoom]);

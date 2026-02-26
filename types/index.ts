@@ -4,6 +4,9 @@ export interface Room {
   capacity: number;
   hasAC: boolean;
   hasWashroom: boolean;
+  isAllocated: boolean;
+  allocatedTo?: string;
+  allocatedStudents?: number;
 }
 
 export interface AllocationRequest {

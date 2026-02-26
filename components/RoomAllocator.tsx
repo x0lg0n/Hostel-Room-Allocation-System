@@ -2,30 +2,32 @@
 
 import { useState } from 'react';
 import { Room, AllocationResult } from '@/types';
-import { getRooms } from '@/utils/storage';
+import { getRooms, allocateRoom } from '@/utils/storage';
 
 interface RoomAllocatorProps {
   showToast: (message: string, type: 'success' | 'error') => void;
+  onRoomAllocated: () => void;
 }
 
-export default function RoomAllocator({ showToast }: RoomAllocatorProps) {
+export default function RoomAllocator({ showToast, onRoomAllocated }: RoomAllocatorProps) {
   const [formData, setFormData] = useState({
     students: '',
     needAC: false,
     needWashroom: false,
   });
   const [result, setResult] = useState<AllocationResult | null>(null);
+  const [allocatedTo, setAllocatedTo] = useState('');
 
   const handleAllocate = () => {
     const studentsNum = parseInt(formData.students, 10);
-    
+
     if (isNaN(studentsNum) || studentsNum <= 0) {
       showToast('Please enter a valid number of students', 'error');
       return;
     }
 
     const rooms = getRooms();
-    
+
     if (rooms.length === 0) {
       setResult({
         success: false,
@@ -34,17 +36,20 @@ export default function RoomAllocator({ showToast }: RoomAllocatorProps) {
       return;
     }
 
-    // Allocation Algorithm
+    // Allocation Algorithm - only consider available rooms
     let filteredRooms = rooms.filter(room => {
+      // Skip already allocated rooms
+      if (room.isAllocated) return false;
+      
       // Check capacity
       if (room.capacity < studentsNum) return false;
-      
+
       // Check AC requirement
       if (formData.needAC && !room.hasAC) return false;
-      
+
       // Check Washroom requirement
       if (formData.needWashroom && !room.hasWashroom) return false;
-      
+
       return true;
     });
 
@@ -60,20 +65,26 @@ export default function RoomAllocator({ showToast }: RoomAllocatorProps) {
     filteredRooms.sort((a, b) => a.capacity - b.capacity);
 
     const selectedRoom = filteredRooms[0];
-    
+
+    // Allocate the room
+    const allocationName = allocatedTo.trim() || `Group of ${studentsNum}`;
+    allocateRoom(selectedRoom.id, allocationName, studentsNum);
+
     setResult({
       success: true,
       room: selectedRoom,
-      message: `Room ${selectedRoom.roomNo} allocated successfully!`,
+      message: `Room ${selectedRoom.roomNo} allocated to ${allocationName}!`,
     });
-    
+
+    setAllocatedTo('');
+    onRoomAllocated();
     showToast('Room allocated!', 'success');
   };
 
   return (
     <section className="bg-white dark:bg-zinc-900 rounded-xl shadow-lg p-6">
       <h2 className="text-2xl font-bold mb-6 text-zinc-900 dark:text-white">Allocate Room</h2>
-      
+
       <div className="space-y-4">
         <div>
           <label htmlFor="students" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
@@ -87,6 +98,20 @@ export default function RoomAllocator({ showToast }: RoomAllocatorProps) {
             className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-zinc-800 dark:text-white"
             placeholder="e.g., 2"
             min="1"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="allocatedTo" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            Allocated To (Optional)
+          </label>
+          <input
+            type="text"
+            id="allocatedTo"
+            value={allocatedTo}
+            onChange={(e) => setAllocatedTo(e.target.value)}
+            className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-zinc-800 dark:text-white"
+            placeholder="e.g., John Doe, Group A"
           />
         </div>
 
