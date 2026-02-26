@@ -42,7 +42,7 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
           <span className="text-green-600 dark:text-green-400 font-medium">
             {availableCount} available
           </span>
-          <span className="text-red-600 dark:text-red-400 font-medium">
+          <span className="text-blue-600 dark:text-blue-400 font-medium">
             {allocatedCount} allocated
           </span>
           <span className="text-zinc-500 dark:text-zinc-400">
@@ -69,7 +69,7 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
                 key={room.id}
                 className={`border-b border-zinc-100 dark:border-zinc-800 transition-colors ${
                   room.isAllocated
-                    ? 'bg-red-50 dark:bg-red-900/10'
+                    ? 'bg-blue-50 dark:bg-blue-900/10'
                     : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
                 }`}
               >
@@ -101,7 +101,7 @@ export default function RoomInventory({ rooms, onRoomDeleted }: RoomInventoryPro
                 </td>
                 <td className="py-3 px-4">
                   {room.isAllocated ? (
-                    <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 text-sm font-medium">
+                    <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm font-medium">
                       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clipRule="evenodd" />
                       </svg>

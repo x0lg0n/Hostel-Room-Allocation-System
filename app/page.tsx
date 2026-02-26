@@ -103,7 +103,7 @@ export default function Home() {
               <span className="text-green-600 dark:text-green-400 font-medium">
                 {availableRooms.length} available
               </span>
-              <span className="text-red-600 dark:text-red-400 font-medium">
+              <span className="text-blue-600 dark:text-blue-400 font-medium">
                 {allocatedRooms.length} allocated
               </span>
             </div>
