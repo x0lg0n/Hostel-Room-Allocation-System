@@ -49,6 +49,7 @@ Perfect for hostels, dormitories, and residential facilities looking for a light
 ## ✨ Features
 
 ### 📥 Add Room
+
 - Create rooms with unique room numbers
 - Set capacity (number of students)
 - Toggle AC and Attached Washroom facilities
@@ -56,6 +57,7 @@ Perfect for hostels, dormitories, and residential facilities looking for a light
 - Instant success/error feedback with toast notifications
 
 ### 📊 Room Inventory
+
 - View all rooms in a responsive table
 - Status indicators (Available/Allocated)
 - Visual cues for AC and washroom availability
@@ -63,6 +65,7 @@ Perfect for hostels, dormitories, and residential facilities looking for a light
 - Real-time count summary (available/allocated/total)
 
 ### 🔍 Search & Filter
+
 - Filter by minimum capacity
 - Filter by AC availability (Yes/No/Any)
 - Filter by attached washroom (Yes/No/Any)
@@ -130,7 +133,7 @@ Perfect for hostels, dormitories, and residential facilities looking for a light
 
 ### Data Flow
 
-```
+```mermaid
 User Action → Component State → localStorage → Re-render
                      ↓
               Allocation Logic
@@ -142,7 +145,7 @@ User Action → Component State → localStorage → Re-render
 
 ## 📁 Project Structure
 
-```
+```folder
 frontend/
 ├── app/                        # Next.js App Router
 │   ├── layout.tsx              # Root layout with metadata
@@ -287,6 +290,7 @@ Form component for creating new rooms.
 ---
 
 ### RoomInventory
+
 **Location:** `components/RoomInventory.tsx`
 
 Table component displaying all rooms with status.
@@ -297,6 +301,7 @@ Table component displaying all rooms with status.
 | `onRoomDeleted` | `() => void` | Callback when room is deleted |
 
 **Features:**
+
 - Responsive table layout
 - Status badges (Available/Allocated)
 - Conditional delete functionality
@@ -305,16 +310,18 @@ Table component displaying all rooms with status.
 ---
 
 ### RoomAllocator
+
 **Location:** `components/RoomAllocator.tsx`
 
 Core allocation logic and UI.
 
-| Prop | Type | Description |
-|------|------|-------------|
-| `showToast` | `(msg, type) => void` | Toast notification handler |
-| `onRoomAllocated` | `() => void` | Callback after allocation |
+| Prop              | Type                  | Description                |
+|-------------------|-----------------------|----------------------------|
+| `showToast`       | `(msg, type) => void` | Toast notification handler |
+| `onRoomAllocated` | `() => void`          | Callback after allocation  |
 
 **Features:**
+
 - Smart allocation algorithm
 - Preference filtering
 - Optimal room selection (smallest suitable)
@@ -323,17 +330,19 @@ Core allocation logic and UI.
 ---
 
 ### RoomStatus
+
 **Location:** `components/RoomStatus.tsx`
 
 Dashboard showing available vs allocated rooms.
 
-| Prop | Type | Description |
-|------|------|-------------|
-| `allocatedRooms` | `Room[]` | List of allocated rooms |
-| `availableRooms` | `Room[]` | List of available rooms |
-| `onRoomUpdated` | `() => void` | Callback on deallocation |
+| Prop             | Type         | Description              |
+|------------------|--------------|--------------------------|
+| `allocatedRooms` | `Room[]`     | List of allocated rooms  |
+| `availableRooms` | `Room[]`     | List of available rooms  |
+| `onRoomUpdated`  | `() => void` | Callback on deallocation |
 
 **Features:**
+
 - Side-by-side comparison
 - Scrollable room lists
 - Quick deallocation
@@ -342,15 +351,17 @@ Dashboard showing available vs allocated rooms.
 ---
 
 ### SearchFilter
+
 **Location:** `components/SearchFilter.tsx`
 
 Filter controls for room inventory.
 
-| Prop | Type | Description |
-|------|------|-------------|
+| Prop             | Type                | Description           |
+|------------------|---------------------|-----------------------|
 | `onFilterChange` | `(filters) => void` | Filter state callback |
 
 **Features:**
+
 - Capacity input
 - Dropdown selects for AC/Washroom
 - Non-destructive filtering
@@ -358,6 +369,7 @@ Filter controls for room inventory.
 ---
 
 ### Toast
+
 **Location:** `components/Toast.tsx`
 
 Notification component for user feedback.
@@ -369,6 +381,7 @@ Notification component for user feedback.
 | `onClose` | `() => void` | Close handler |
 
 **Features:**
+
 - Auto-dismiss after 3 seconds
 - Color-coded by type
 - Manual close button
@@ -445,7 +458,7 @@ The smart allocation algorithm ensures optimal room utilization:
 
 ### Step-by-Step Process
 
-```
+```json
 1. INPUT: students, needAC, needWashroom
          ↓
 2. FILTER: Exclude already allocated rooms
@@ -466,11 +479,13 @@ The smart allocation algorithm ensures optimal room utilization:
 ### Example
 
 **Input:**
+
 - Students: 2
 - Need AC: Yes
 - Need Washroom: No
 
 **Available Rooms:**
+
 | Room | Capacity | AC | Washroom |
 |------|----------|-----|----------|
 | 101 | 4 | Yes | No |
@@ -479,6 +494,7 @@ The smart allocation algorithm ensures optimal room utilization:
 | 104 | 3 | No | No |
 
 **Process:**
+
 1. Filter by capacity ≥ 2: [101, 102, 103, 104]
 2. Filter by AC = Yes: [101, 102, 103]
 3. Filter by Washroom (any): [101, 102, 103]
@@ -492,11 +508,12 @@ The smart allocation algorithm ensures optimal room utilization:
 ### Deploy to Vercel (Recommended)
 
 1. **Push to GitHub**
+
    ```bash
    git init
    git add .
    git commit -m "Initial commit"
-   git remote add origin https://github.com/your-username/repo.git
+   git remote add origin https://github.com/x0lg0n/Hostel-Room-Allocation-System.git
    git push -u origin main
    ```
 
@@ -715,30 +732,6 @@ We welcome contributions! Here's how you can help:
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-```
-MIT License
-
-Copyright (c) 2026 Smart Hostel Room Allocation System
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ---
 
 ## 👥 Credits
@@ -757,7 +750,7 @@ For issues, questions, or contributions:
 
 - 🐛 **Report a Bug:** Open an issue on GitHub
 - 💡 **Feature Request:** Open an issue with "enhancement" label
-- 📧 **Contact:** [Your Email]
+- 📧 **Contact:** `kumarsiddharthakain@gmail.com`
 
 ---
 
